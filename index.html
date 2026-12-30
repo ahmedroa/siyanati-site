@@ -1,493 +1,181 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>صياناتي — كل صيانة في موعدها</title>
-  <meta name="description" content="صياناتي تطبيق عربي لمتابعة صيانة السيارة بالممشى: يحسب موعد كل قطعة، ويخبرك بحالتها بكلمة واحدة: سليمة، قريبة، أو مستحقة. لـ iPhone.">
-  <meta name="theme-color" content="#1e1b4b">
-  <meta property="og:type" content="website">
-  <meta property="og:locale" content="ar_SA">
-  <meta property="og:title" content="صياناتي — كل صيانة في موعدها">
-  <meta property="og:description" content="سجّل ممشى سيارتك وقطعها مرة واحدة، وصياناتي يحسب موعد كل قطعة ويذكّرك قبل أن يفوتك.">
-  <link rel="icon" href="assets/img/app-icon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="assets/img/app-icon-180.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Changa:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500&display=swap">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Icons+Round&family=Material+Icons+Outlined&display=block">
-  <link rel="stylesheet" href="assets/css/style.css">
-  <script>
-    // يطبّق الوضع المحفوظ قبل الرسم حتى لا تومض الصفحة.
-    try { var t = localStorage.getItem('sy-theme'); if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t; } catch (e) {}
-    document.documentElement.classList.add('js');
-  </script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>صياناتي: اعرف ما تحتاجه سيارتك من نظرة واحدة</title>
+<meta name="description" content="حدّث الممشى، ويحسب صياناتي موعد الزيت والفلاتر والكفرات وكل قطعة في سيارتك، ويذكّرك قبل حلوله. مجاني على iPhone و Android.">
+<meta name="theme-color" content="#ECEBFB">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_SA">
+<meta property="og:title" content="صياناتي: اعرف ما تحتاجه سيارتك من نظرة واحدة">
+<meta property="og:description" content="حدّث الممشى، ويحسب صياناتي موعد كل قطعة ويذكّرك قبل حلوله.">
+<meta property="og:image" content="https://siyanati.me/assets/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/app-icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/app-icon-180.png">
+<link rel="preload" href="assets/fonts/plex-arabic-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+<script>
+// الفاتح هو الأصل دائمًا، والداكن فقط لمن اختاره بنفسه.
+try{if(localStorage.getItem('sy-theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}
+document.documentElement.classList.add('js');
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"MobileApplication","name":"صياناتي","operatingSystem":"iOS, Android","applicationCategory":"LifestyleApplication","inLanguage":"ar","offers":{"@type":"Offer","price":"0","priceCurrency":"SAR"}}
+</script>
 </head>
 <body>
+
+<svg hidden aria-hidden="true">
+  <defs>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4 8.2 8.2 0 1 0 20 14.2Z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></symbol>
+    <symbol id="i-apple" viewBox="0 0 256 315"><path d="M213.8 167c.4 47.6 41.7 63.4 42.2 63.6-.3 1.1-6.6 22.6-21.8 44.8-13.1 19.1-26.7 38.2-48.1 38.6-21 .4-27.8-12.5-51.9-12.5s-31.6 12.1-51.5 12.9c-20.7.8-36.4-20.7-49.6-39.8C6.1 235.6-14.6 164.3 13.1 116.2 26.9 92.3 51.5 77.2 78.2 76.8c20.3-.4 39.5 13.7 51.9 13.7s35.7-16.9 60.2-14.5c10.2.4 39 4.1 57.5 31.2-1.5.9-34.4 20-34 59.8M174.2 50.2C185.2 36.9 192.6 18.4 190.6 0c-15.8.6-35 10.5-46.3 23.8-10.2 11.8-19.1 30.6-16.7 48.6 17.6 1.4 35.7-9 46.6-22.2"/></symbol>
+    <symbol id="i-play" viewBox="0 0 256 283"><path d="M119.553 134.916 1.060 259.060a32 32 0 0 0 47.062 19.072l133.327-75.934-61.896-67.282Z" fill="#EA4335"/><path d="m239.370 113.814-57.656-33.023-64.898 56.951 65.162 64.279 57.216-32.669a31.3 31.3 0 0 0 0-55.538h.176Z" fill="#FBBC04"/><path d="M1.060 23.487A30.6 30.6 0 0 0 0 31.610v219.327a32.3 32.3 0 0 0 1.060 8.124l122.555-120.966L1.060 23.487Z" fill="#4285F4"/><path d="m120.436 141.274 61.278-60.483L48.563 4.503A32.8 32.8 0 0 0 32.051 0C17.644-.028 4.978 9.534 1.060 23.399l119.376 117.875Z" fill="#34A853"/></symbol>
+  </defs>
+</svg>
+
 <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
 
-<!-- ============ الشريط العلوي ============ -->
-<header class="header" id="top">
-  <div class="container header-row">
-    <a class="logo" href="#home" aria-label="صياناتي، الرئيسية">
-      <img class="app-icon" src="assets/img/app-icon.svg" width="36" height="36" alt="">
-      <span class="logo-word">صياناتي</span>
-    </a>
-    <nav class="nav" aria-label="أقسام الموقع">
-      <a href="#about">عن صياناتي</a>
-      <a href="#features">المميزات</a>
-      <a href="#try">جرّبها بنفسك</a>
-      <a href="#screens">الشاشات</a>
-      <a href="#why">لماذا صياناتي؟</a>
-      <a href="#faq">الأسئلة الشائعة</a>
-      <a href="#contact">تواصل معنا</a>
-    </nav>
-    <div class="header-end">
-      <button class="icon-btn" type="button" id="theme-toggle" aria-label="تبديل الوضع الفاتح والداكن">
-        <span class="i i-o theme-light-icon" aria-hidden="true">dark_mode</span>
-        <span class="i i-o theme-dark-icon" aria-hidden="true">light_mode</span>
-      </button>
-      <a class="btn btn-filled btn-sm header-cta" href="#download">حمّل التطبيق</a>
-      <button class="icon-btn menu-btn" type="button" id="menu-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="القائمة">
-        <span class="i i-r" aria-hidden="true">menu</span>
-      </button>
-    </div>
-  </div>
-  <nav class="mobile-nav" id="mobile-nav" aria-label="أقسام الموقع" hidden>
-    <ol>
-      <li><a href="#home"><span class="mono">01</span>الرئيسية</a></li>
-      <li><a href="#about"><span class="mono">02</span>عن صياناتي</a></li>
-      <li><a href="#features"><span class="mono">03</span>مميزات التطبيق</a></li>
-      <li><a href="#try"><span class="mono">04</span>جرّبها بنفسك</a></li>
-      <li><a href="#screens"><span class="mono">05</span>شاشات التطبيق</a></li>
-      <li><a href="#why"><span class="mono">06</span>لماذا صياناتي؟</a></li>
-      <li><a href="#download"><span class="mono">07</span>تحميل التطبيق</a></li>
-      <li><a href="#developer"><span class="mono">08</span>نبذة عني</a></li>
-      <li><a href="#faq"><span class="mono">09</span>الأسئلة الشائعة</a></li>
-      <li><a href="#contact"><span class="mono">10</span>تواصل معنا</a></li>
-    </ol>
-    <a class="btn btn-filled" href="#download">حمّل التطبيق</a>
+<header class="bar" id="top">
+  <a class="logo" href="#top" aria-label="صياناتي، أعلى الصفحة"><img src="assets/img/app-icon.svg" width="34" height="34" alt="">صياناتي</a>
+  <nav id="menu" aria-label="أقسام الصفحة">
+    <a href="#parts">القطع</a>
+    <a href="#how">كيف يعمل</a>
+    <a href="#more">المزايا</a>
+    <a href="#faq">الأسئلة</a>
   </nav>
+  <div class="bar-end">
+    <button class="icon-btn" id="theme" type="button" aria-label="الوضع الداكن" aria-pressed="false"><svg class="i sun"><use href="#i-sun"/></svg><svg class="i moon"><use href="#i-moon"/></svg></button>
+    <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="menu"><svg class="i"><use href="#i-menu"/></svg></button>
+    <a class="btn small" href="#download">حمّل التطبيق</a>
+  </div>
 </header>
 
 <main id="main">
 
-<!-- ============ 01 الرئيسية ============ -->
-<section class="hero on-night" id="home" aria-labelledby="hero-title">
-  <svg class="hero-bg" viewBox="-340 -340 680 680" aria-hidden="true">
-    <g class="a" fill="none" stroke-linecap="round">
-      <path stroke-width="76" d="M-212.1 212.1A300 300 0 1 1 212.1 212.1"/>
-      <path stroke-width="15" d="M-140.4 140.4L-169 169M-198.5 0L-239 0M-140.4 -140.4L-169 -169M0 -198.5L0 -239M140.4 -140.4L169 -169M198.5 0L239 0M140.4 140.4L169 169"/>
-      <path stroke-width="44" d="M0 0L-54.4 -202.8"/>
-      <circle r="41" stroke-width="38"/>
-    </g>
-    <path class="c" fill="none" stroke-width="76" stroke-linecap="round" d="M-212.1 212.1A300 300 0 0 1 -62.4 -293.4"/>
-  </svg>
-  <div class="container hero-grid">
-    <div class="hero-copy">
-      <span class="hero-pill"><span class="dot" aria-hidden="true"></span>تطبيق صيانة السيارة لـ iPhone</span>
-      <h1 class="h1" id="hero-title">كل صيانة<br><span>في موعدها.</span></h1>
-      <p class="lead">سجّل سيارتك وقطعها مرة واحدة، وصياناتي يحسب موعد كل قطعة من الممشى، ويخبرك بحالتها بكلمة واحدة: سليمة، قريبة، أو مستحقة.</p>
+<!-- الواجهة: العدّاد، وتحته حالة القطع -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-head">
+      <h1>اعرف ما تحتاجه سيارتك <span class="hl">من نظرة واحدة</span></h1>
+      <p class="lead">حدّث الممشى، ويحسب صياناتي موعد كل قطعة ويذكّرك قبل حلوله.</p>
       <div class="stores">
-        <a class="store store-filled" href="https://apps.apple.com/sa/app/%D8%B5%D9%8A%D8%A7%D9%86%D8%A7%D8%AA%D9%8A/id6759578745?l=ar" target="_blank" rel="noopener">
-          <span class="i i-r i-28" aria-hidden="true">phone_iphone</span>
-          <span class="store-label"><small>حمّله من</small><b>App Store</b></span>
-        </a>
-        <span class="store store-ghost store-soon">
-          <span class="i i-r i-28" aria-hidden="true">android</span>
-          <span class="store-label"><small>قريبًا على</small><b>Google Play</b></span>
-        </span>
+        <a class="btn" href="https://apps.apple.com/sa/app/id6759578745?l=ar" rel="noopener"><svg class="apple"><use href="#i-apple"/></svg><span class="get">حمّل من </span><span dir="ltr">App Store</span></a>
+        <a class="btn soft" href="https://play.google.com/store/apps/details?id=com.siyanati.siyanati&amp;hl=ar" rel="noopener"><svg class="play"><use href="#i-play"/></svg><span class="get">حمّل من </span><span dir="ltr">Google Play</span></a>
       </div>
     </div>
 
-    <div class="hero-visual">
-      <div class="phone">
-        <img src="assets/img/screens/home-light.jpg" width="600" height="1304" alt="الشاشة الرئيسية في صياناتي: بطاقة الممشى الحالي 16,000 كم، وملخص يقول سيارتك بحالة ممتازة، والإجراءات السريعة.">
+    <div class="stage" id="stage" role="group" aria-label="تجربة تفاعلية: زِد الممشى وشاهد كيف تتغير حالة القطع">
+      <svg class="gauge" viewBox="50 69 700 351" aria-hidden="true">
+        <path class="g-track" d="M73.2 326.3A340 340 0 0 1 726.8 326.3" pathLength="100"/>
+        <path class="g-fill" id="g-fill" d="M726.8 326.3A340 340 0 0 0 73.2 326.3" pathLength="100"/>
+        <g id="g-ticks"></g>
+      </svg>
+      <div class="stage-top">
+        <p class="car"><b>تويوتا كامري</b><span>موديل 2023</span></p>
+        <p class="pill" id="s-pill" data-s="near">صيانة قريبة</p>
       </div>
-      <div class="float float-note note" aria-hidden="true">
-        <img class="app-icon" src="assets/img/app-icon.svg" width="40" height="40" alt="">
-        <div class="note-text">
-          <div class="note-top"><span>صياناتي</span><span>الآن</span></div>
-          <p class="note-title">زيت المكينة قرب موعده</p>
-          <p class="note-body">بعد <span class="num">500</span> كم. Genesis GV80</p>
+      <div class="odo"><span>الممشى الحالي</span><b><span id="km" class="num">48,250</span> <small>كم</small></b></div>
+      <div class="cast" id="cast"></div>
+      <div class="deck">
+        <p class="next"><span>أقرب صيانة قادمة</span><b id="next">زيت المكينة بعد 11 يومًا تقريبًا</b></p>
+        <div class="adds" role="group" aria-labelledby="adds-t">
+          <span id="adds-t">جرّب زيادة الممشى</span>
+          <button type="button" class="chip" data-add="500"><bdi>+500</bdi></button>
+          <button type="button" class="chip" data-add="1000"><bdi>+1,000</bdi></button>
+          <button type="button" class="chip ghost" id="reset" aria-label="إعادة الممشى إلى البداية">إعادة</button>
         </div>
       </div>
-      <div class="float float-badge float-badge-soon" aria-hidden="true">
-        <span class="part-tile"><span class="i i-r" >watch_later</span></span>
-        <div><b>فلتر الهواء</b><span>قريبة · بعد <span class="num">500</span> كم</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ 02 عن صياناتي ============ -->
-<section class="section" id="about" aria-labelledby="about-title">
-  <div class="container">
-    <div class="about-grid">
-      <header class="sec-head about-head reveal">
-        <p class="eyebrow"><span class="eyebrow-num">02</span>عن صياناتي</p>
-        <h2 class="h2" id="about-title">كل تفاصيل صيانة سيارتك، في مكان واحد.</h2>
-        <p class="lead">صياناتي يحوّل صيانة السيارة من شيء تتذكره متأخرًا إلى شيء يُدار بالممشى. تسجّل سيارتك وقطعها مرة واحدة، والتطبيق يحسب الموعد القادم لكل قطعة ويخبرك بحالتها.</p>
-      </header>
-
-      <div class="promise on-night reveal">
-        <svg class="gauge" viewBox="-340 -340 680 592" aria-hidden="true"><g fill="none" stroke-linecap="round"><path class="gauge-track" d="M-212.1 212.1A300 300 0 1 1 212.1 212.1"/><path class="gauge-fill" pathLength="1" d="M-212.1 212.1A300 300 0 1 1 212.1 212.1"/><path class="gauge-major" d="M-140.4 140.4L-169 169M-198.5 0L-239 0M-140.4 -140.4L-169 -169M0 -198.5L0 -239M140.4 -140.4L169 -169M198.5 0L239 0M140.4 140.4L169 169"/><path class="gauge-minor" d="M-187.9 108.5L-206.5 119.2M-209.6 56.2L-230.4 61.7M-209.6 -56.2L-230.4 -61.7M-187.9 -108.5L-206.5 -119.3M-108.5 -187.9L-119.2 -206.5M-56.2 -209.6L-61.7 -230.4M56.2 -209.6L61.7 -230.4M108.5 -187.9L119.2 -206.5M187.9 -108.5L206.5 -119.3M209.6 -56.2L230.4 -61.7M209.6 56.2L230.4 61.7M187.9 108.5L206.5 119.2"/><path class="gauge-needle" d="M0 0V-210"/></g><circle class="gauge-hub" r="60"/><circle class="gauge-hub-dot" r="22"/></svg>
-        <div class="promise-copy">
-          <p class="eyebrow">وعدنا لك</p>
-          <q>كل صيانة <span>في موعدها.</span></q>
-          <p class="promise-text">صياناتي يتابع كل قطعة في سيارتك من الممشى، وينبّهك حين يقترب موعدها، فتغيّرها في وقتها لا بعد أن يفوت.</p>
-        </div>
-      </div>
-
-      <div class="about-side">
-        <div class="audience reveal">
-          <h3 class="cap">لمن صياناتي؟</h3>
-          <ul>
-            <li><span class="tile"><span class="i i-r" aria-hidden="true">directions_car</span></span><div><b>مالك السيارة</b><span class="text">لا يريد أن يحفظ مواعيد الزيت والفلاتر.</span></div></li>
-            <li><span class="tile"><span class="i i-o" aria-hidden="true">group</span></span><div><b>العائلة</b><span class="text">تتشارك سيارة واحدة وتحتاج أن تعرف ما تم وما بقي.</span></div></li>
-            <li><span class="tile"><span class="i i-o" aria-hidden="true">picture_as_pdf</span></span><div><b>من ينوي البيع</b><span class="text">يريد سجل صيانة سيارته موثّقًا.</span></div></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-
-    <ol class="principles">
-      <li class="principle reveal"><div class="principle-top"><span class="i i-r" aria-hidden="true">speed</span><span class="mono">01</span></div><h3 class="h3">الممشى هو المرجع</h3><p class="text">أكبر رقم في التطبيق هو الممشى الحالي، وكل موعد يُحسب منه.</p></li>
-      <li class="principle reveal"><div class="principle-top"><span class="i i-r" aria-hidden="true">check_circle</span><span class="mono">02</span></div><h3 class="h3">الحالة قبل التفاصيل</h3><p class="text">ترى اللون والكلمة أولًا، ثم الأرقام لمن يريدها.</p></li>
-      <li class="principle reveal"><div class="principle-top"><span class="i i-o" aria-hidden="true">notifications</span><span class="mono">03</span></div><h3 class="h3">هادئ حتى يلزم التنبيه</h3><p class="text">ألوان الحالة لا تظهر إلا للحالة، فإذا ظهر الأحمر عرفت أنه مهم.</p></li>    </ol>
-  </div>
-</section>
-
-<!-- ============ 03 مميزات التطبيق ============ -->
-<section class="section section-white" id="features" aria-labelledby="features-title">
-  <div class="container">
-    <header class="sec-head reveal">
-      <p class="eyebrow"><span class="eyebrow-num">03</span>مميزات التطبيق</p>
-      <h2 class="h2" id="features-title">كل ما تحتاجه سيارتك، في مكان واحد</h2>
-      <p class="lead">من موعد الزيت إلى انتهاء التأمين، ومن فاتورة الورشة إلى تقرير تعرضه عند البيع.</p>
-    </header>
-
-    <div class="bento">
-      <article class="card feature feature-lead reveal">
-        <div class="feature-lead-copy">
-          <span class="tile"><span class="i i-r" aria-hidden="true">speed</span></span>
-          <h3 class="h3">موعد كل قطعة محسوب من الممشى</h3>
-          <p>قطع جاهزة بفتراتها المعتادة، أو أي قطعة تضيفها بفترتها. التطبيق يحسب الموعد القادم ويعطي كل قطعة حالة واحدة من ثلاث.</p>
-          <div class="status-row" aria-label="الحالات الثلاث">
-            <span class="badge badge-ok"><span class="i i-r" aria-hidden="true">check_circle</span>سليمة</span>
-            <span class="badge badge-soon"><span class="i i-r" aria-hidden="true">watch_later</span>قريبة</span>
-            <span class="badge badge-due"><span class="i i-r" aria-hidden="true">error</span>مستحقة</span>
-          </div>
-        </div>
-        <div class="stack" aria-hidden="true">
-          <div class="part part-soon">
-            <div class="part-head">
-              <span class="part-tile"><span class="i i-r">watch_later</span></span>
-              <div class="part-names"><p class="part-name">فلتر الهواء</p><p class="part-interval">كل <span class="num">15,000</span> كم</p></div>
-              <span class="badge badge-soon">قريبة</span>
-            </div>
-            <span class="bar"><span class="bar-fill" style="width: 96.7%"></span></span>
-            <div class="part-meta"><span><span class="i i-r i-18">history</span>آخر تغيير: <span class="num">1,500</span> كم</span><span class="part-remaining"><span class="i i-o i-18">flag</span>بعد <span class="num">500</span> كم</span></div>
-          </div>
-          <div class="part part-ok">
-            <div class="part-head">
-              <span class="part-tile"><span class="i i-r">check_circle</span></span>
-              <div class="part-names"><p class="part-name">زيت المكينة</p><p class="part-interval">كل <span class="num">5,000</span> كم</p></div>
-              <span class="badge badge-ok">سليمة</span>
-            </div>
-            <span class="bar"><span class="bar-fill" style="width: 20%"></span></span>
-            <div class="part-meta"><span><span class="i i-r i-18">history</span>آخر تغيير: <span class="num">15,000</span> كم</span><span class="part-remaining"><span class="i i-o i-18">flag</span>بعد <span class="num">4,000</span> كم</span></div>
-          </div>
-        </div>
-      </article>
-
-      <article class="card feature reveal"><span class="tile"><span class="i i-r" aria-hidden="true">history</span></span><h3 class="h3">سجل الصيانات</h3><p>كل تغيير يُحفظ مع الممشى والتاريخ والتكلفة والملاحظات، واسم الورشة والفني وموقعها. وعند تغيير الزيت يسألك: هل غيّرت الفلتر معه؟</p></article>
-      <article class="card feature reveal"><span class="tile"><span class="i i-o" aria-hidden="true">receipt_long</span></span><h3 class="h3">الفواتير</h3><p>أرفق صورة الفاتورة أو ملف PDF مع كل صيانة، فلا تبحث عنها في الدرج.</p></article>
-      <article class="card feature reveal"><span class="tile"><span class="i i-o" aria-hidden="true">description</span></span><h3 class="h3">وثائق السيارة</h3><p>رخصة القيادة، والتأمين بنوعه وشركته وسعره، واستمارة السيارة، مع تذكير قبل انتهائها بعدد الأيام الذي تختاره.</p></article>
-      <article class="card feature reveal"><span class="tile"><span class="i i-o" aria-hidden="true">notifications</span></span><h3 class="h3">تنبيهات في وقتها</h3><p>تذكير أسبوعي بتحديث الممشى، وتنبيه إذا ساءت حالة قطعة. ولا يتكرر التنبيه إذا لم تتغير الحالة.</p></article>
-      <article class="card feature reveal"><span class="tile"><span class="i i-o" aria-hidden="true">shopping_bag</span></span><h3 class="h3">قائمة للشراء</h3><p>قطع تنوي شراءها بسعرها التقريبي، والمحلات التي تبيعها ومواقعها، وتذكير في التاريخ الذي تختاره.</p></article>
-      <article class="card feature reveal"><span class="tile"><span class="i i-o" aria-hidden="true">group</span></span><h3 class="h3">مشاركة السيارة مع العائلة</h3><p>ادعُ شخصًا بالبريد أو برمز QR، وحدّد صلاحيته: محرر يعدّل البيانات، أو مشاهد يطّلع فقط.</p></article>
-      <article class="card feature reveal"><span class="tile"><span class="i i-o" aria-hidden="true">picture_as_pdf</span></span><h3 class="h3">تقرير صيانة PDF</h3><p>تقرير بحالة القطع وسجل الصيانات، فيه رمز QR. يفيدك إذا أردت بيع السيارة أو عرض تاريخها على أحد.</p></article>
-      <article class="card feature reveal"><span class="tile"><span class="i i-r" aria-hidden="true">directions_car</span></span><h3 class="h3">أكثر من سيارة</h3><p>أضف سياراتك كلها، وبدّل بينها من أعلى الشاشة الرئيسية.</p></article>
+      <p class="sr" id="live" aria-live="polite"></p>
     </div>
   </div>
 </section>
 
-<!-- ============ 04 جرّبها بنفسك ============ -->
-<section class="section" id="try" aria-labelledby="try-title">
-  <div class="container">
-    <header class="sec-head reveal">
-      <p class="eyebrow"><span class="eyebrow-num">04</span>جرّبها بنفسك</p>
-      <h2 class="h2" id="try-title">حرّك الممشى وشاهد الحالة تتغير</h2>
-    </header>
+<!-- القطع -->
+<section class="sec" id="parts">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>لكل قطعة موعدها</h2>
+      <p>القطع الشائعة مضافة بفتراتها المعتادة، ويمكنك تعديل الفترة أو إضافة أي قطعة أخرى.</p>
+    </div>
+    <dl class="rows">
+      <div><dt>زيت المكينة</dt><dd>كل <b class="num">5,000</b> كم</dd></div>
+      <div><dt>فلتر الهواء وفلتر المكيف</dt><dd>كل <b class="num">15,000</b> كم</dd></div>
+      <div><dt>الكفرات</dt><dd>كل <b class="num">40,000</b> كم</dd></div>
+      <div><dt>البطارية</dt><dd>كل <b class="num">36</b> شهرًا</dd></div>
+    </dl>
+  </div>
+</section>
 
-    <div class="card calc reveal">
-      <div class="calc-controls">
-        <div>
-          <span class="field-label" id="calc-part-label">القطعة</span>
-          <div class="chips" role="radiogroup" aria-labelledby="calc-part-label" id="calc-parts"></div>
-        </div>
-        <div>
-          <label class="field-label" for="calc-last">ممشى آخر تغيير</label>
-          <div class="field-box">
-            <span class="i i-r i-20" aria-hidden="true">history</span>
-            <input id="calc-last" type="number" inputmode="numeric" min="0" max="999000" step="500" value="15000">
-            <span class="unit">كم</span>
-          </div>
-        </div>
-        <div>
-          <div class="range-head"><label class="field-label" for="calc-now">الممشى الحالي</label><output for="calc-now" id="calc-now-out"><span class="num">16,000</span> كم</output></div>
-          <input class="range" id="calc-now" type="range" min="15000" max="21500" step="50" value="16000">
-          <div class="range-scale"><span id="calc-min"><span class="num">15,000</span></span><span id="calc-max"><span class="num">21,500</span></span></div>
-        </div>
-      </div>
-      <div class="calc-result">
-        <article class="part part-ok" id="calc-card" aria-hidden="true">
-          <div class="part-head">
-            <span class="part-tile"><span class="i i-r" id="calc-icon">check_circle</span></span>
-            <div class="part-names"><p class="part-name" id="calc-name">زيت المكينة</p><p class="part-interval" id="calc-interval">كل <span class="num">5,000</span> كم</p></div>
-            <span class="badge badge-ok" id="calc-badge">سليمة</span>
-          </div>
-          <span class="bar"><span class="bar-fill" id="calc-bar" style="width: 20%"></span></span>
-          <div class="part-meta"><span><span class="i i-r i-18">history</span><span id="calc-last-text">آخر تغيير: <span class="num">15,000</span> كم</span></span><span class="part-remaining"><span class="i i-o i-18">flag</span><span id="calc-remaining">بعد <span class="num">4,000</span> كم</span></span></div>
-          <p class="part-dates" id="calc-due">موعد التغيير: <span class="num">20,000</span> كم</p>
-          <span class="btn btn-outline"><span class="i i-o i-20">build_circle</span>تم التغيير</span>
-        </article>
-        <p class="calc-say" id="calc-say" aria-live="polite"><b>زيت المكينة سليمة.</b> باقي <span class="num">4,000</span> كم على موعدها، وحدّ التنبيه لها <span class="num">500</span> كم.</p>
-      </div>
+<!-- كيف يعمل -->
+<section class="sec" id="how">
+  <div class="wrap">
+    <div class="sec-head"><h2>حدّث الممشى، والباقي محسوب</h2></div>
+    <ol class="steps">
+      <li><h3>أضف سيارتك</h3><p>أدخل الشركة والاسم والممشى لتبدأ، ويمكنك الدخول كضيف.</p></li>
+      <li><h3>حدّث الممشى</h3><p>اكتب الرقم أو صوّر العدّاد ليقرأه التطبيق. مرة في الأسبوع تكفي.</p></li>
+      <li><h3>تلقَّ التذكير قبل الموعد</h3><p>إشعار عند اقتراب موعد القطعة، وآخر عند استحقاقها.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- المزايا -->
+<section class="sec" id="more">
+  <div class="wrap">
+    <div class="sec-head"><h2>كل ما يخص سيارتك في مكان واحد</h2></div>
+    <ul class="feats">
+      <li><h3>سجل كل قطعة</h3><p>كل تغيير سابق بتاريخه وممشاه وتكلفته.</p></li>
+      <li><h3>الفواتير</h3><p>صوّر الفاتورة أو أرفق ملف PDF، وتجدها في سجل القطعة.</p></li>
+      <li><h3>قائمة الشراء</h3><p>قطع الغيار المطلوبة بأسعارها وإجمالي التكلفة المتوقعة.</p></li>
+      <li><h3>الوثائق</h3><p>تذكير قبل انتهاء الاستمارة والتأمين والرخصة، وهي محفوظة على جوالك فقط.</p></li>
+      <li><h3>المشاركة</h3><p>شارك السيارة مع عائلتك، وحدّد من يعدّل ومن يشاهد فقط.</p></li>
+      <li><h3>بدون إنترنت</h3><p>سجّل الصيانة في أي مكان، وتُحفظ في حسابك عند عودة الاتصال.</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- الأسئلة -->
+<section class="sec" id="faq">
+  <div class="wrap faq">
+    <h2>الأسئلة الشائعة</h2>
+    <div class="qa">
+      <details name="faq" open><summary>كيف يعرف التطبيق موعد القطعة؟</summary><p>يحسبه من ممشى آخر تغيير وفترة القطعة. عندما يتبقى آخر 10% من الفترة، بين 300 و1,000 كم، تصبح حالتها «قريبة»، وعند بلوغ موعدها تصبح «مستحقة». أما القطع المرتبطة بالتاريخ فتصبح قريبة قبل موعدها بأسبوع إلى شهر.</p></details>
+      <details name="faq"><summary>هل يمكنني تجربة التطبيق بدون حساب؟</summary><p>نعم، ادخل كضيف وابدأ مباشرة. وإن رغبت في إنشاء حساب، فسجّل عبر Google أو البريد، وعلى iPhone عبر Apple أيضًا.</p></details>
+      <details name="faq"><summary>ماذا يحدث لصورة العدّاد؟</summary><p>تُرسل إلى خدمة Google لقراءة الرقم فقط، ولا نحفظها على جوالك ولا في حسابك. وتتطلب القراءة اتصالًا بالإنترنت.</p></details>
+      <details name="faq"><summary>كم سيارة يمكنني إضافتها؟</summary><p>حتى ثلاث سيارات تملكها، ولا تُحتسب منها السيارات التي يشاركك فيها غيرك.</p></details>
+      <details name="faq"><summary>كيف أحذف حسابي؟</summary><p>من «حسابي» افتح إعدادات الحساب واضغط «حذف الحساب»، ويُحذف مع بياناته فورًا. وإن تعذّر عليك الدخول، فاتبع <a href="delete-account.html">خطوات حذف الحساب</a>.</p></details>
     </div>
   </div>
 </section>
 
-<!-- ============ 05 شاشات التطبيق ============ -->
-<section class="section section-night on-night" id="screens" aria-labelledby="screens-title">
-  <div class="container">
-    <header class="sec-head sec-head-center reveal">
-      <p class="eyebrow"><span class="eyebrow-num">05</span>شاشات التطبيق</p>
-      <h2 class="h2" id="screens-title">من داخل التطبيق</h2>
-      <p class="lead">لقطات حقيقية من صياناتي، في الوضع الفاتح والداكن.</p>
-    </header>
-    <div class="screens" tabindex="0" aria-label="لقطات التطبيق، مرّر أفقيًا على الجوال">
-      <figure class="reveal">
-        <div class="phone"><img src="assets/img/screens/home-light.jpg" width="600" height="1304" loading="lazy" alt="الرئيسية: بطاقة الممشى بعدّاد زيت المكينة، وملخص الحالة، والإجراءات السريعة."></div>
-        <figcaption><b>الرئيسية</b><span>الممشى وملخص الحالة</span></figcaption>
-      </figure>
-      <figure class="reveal">
-        <div class="phone"><img src="assets/img/screens/parts-dark.jpg" width="600" height="1304" loading="lazy" alt="الصيانات في الوضع الداكن: بطاقة زيت المكينة بحالة سليمة، باقي 4,000 كم، وزر تم التغيير."></div>
-        <figcaption><b>الصيانات</b><span>القطع بحالاتها، داكن</span></figcaption>
-      </figure>
-      <figure class="reveal">
-        <div class="phone"><img src="assets/img/screens/documents-light.jpg" width="600" height="1304" loading="lazy" alt="وثائق السيارة: رخصة القيادة سارية، مع تذكير قبل انتهائها بأسبوع."></div>
-        <figcaption><b>وثائق السيارة</b><span>تذكير قبل الانتهاء</span></figcaption>
-      </figure>
-      <figure class="reveal">
-        <div class="phone"><img src="assets/img/screens/wishlist-light.jpg" width="600" height="1304" loading="lazy" alt="للشراء: إجمالي التكلفة المتوقعة 120 ر.س، وقطعة بواجي مع تذكير بتاريخ الشراء."></div>
-        <figcaption><b>للشراء</b><span>القطع وتكلفتها المتوقعة</span></figcaption>
-      </figure>
-      <figure class="reveal">
-        <div class="phone"><img src="assets/img/screens/wishlist-empty-dark.jpg" width="600" height="1304" loading="lazy" alt="للشراء فارغة في الوضع الداكن، مع زر إضافة قطعة."></div>
-        <figcaption><b>البداية</b><span>كل قائمة تخبرك بخطوتها التالية</span></figcaption>
-      </figure>
-    </div>
-    <div class="screens-note">
-      <span class="pill"><span class="i i-r i-20" aria-hidden="true">format_textdirection_r_to_l</span>عربي من اليمين لليسار</span>
-      <span class="pill"><span class="i i-r i-20" aria-hidden="true">dark_mode</span>فاتح وداكن</span>
-      <span class="pill"><span class="i i-r i-20" aria-hidden="true">phone_iphone</span>iPhone</span>
-    </div>
-  </div>
-</section>
-
-<!-- ============ 06 لماذا صياناتي؟ ============ -->
-<section class="section" id="why" aria-labelledby="why-title">
-  <div class="container">
-    <header class="sec-head reveal">
-      <p class="eyebrow"><span class="eyebrow-num">06</span>لماذا صياناتي؟</p>
-      <h2 class="h2" id="why-title">لأن ملصق الورشة على الزجاج لا يكفي</h2>
-      <p class="lead">الطريقة المعتادة تعتمد على الذاكرة والأوراق. صياناتي يحفظ كل شيء في مكانه، ويخبرك حين يلزم فقط.</p>
-    </header>
-
-    <div class="card compare reveal">
-      <div class="compare-head" aria-hidden="true">
-        <div><span class="i i-r i-20">close</span>من دون صياناتي</div>
-        <div><span class="i i-r i-20">check</span>مع صياناتي</div>
-      </div>
-      <div class="compare-row"><div><span class="i i-r i-20" aria-hidden="true">close</span><span><span class="sr-only">من دون صياناتي: </span>ملصق الورشة يبهت أو يضيع، والموعد معه.</span></div><div><span class="i i-r i-20" aria-hidden="true">check</span><span><span class="sr-only">مع صياناتي: </span>موعد كل قطعة محفوظ ومحسوب من الممشى.</span></div></div>
-      <div class="compare-row"><div><span class="i i-r i-20" aria-hidden="true">close</span><span><span class="sr-only">من دون صياناتي: </span>تتذكر الزيت وتنسى فلتر المكيف.</span></div><div><span class="i i-r i-20" aria-hidden="true">check</span><span><span class="sr-only">مع صياناتي: </span>كل القطع في قائمة واحدة، المستحقة أولًا.</span></div></div>
-      <div class="compare-row"><div><span class="i i-r i-20" aria-hidden="true">close</span><span><span class="sr-only">من دون صياناتي: </span>الفواتير في الدرج أو في معرض الصور.</span></div><div><span class="i i-r i-20" aria-hidden="true">check</span><span><span class="sr-only">مع صياناتي: </span>الفاتورة مرفقة بالصيانة نفسها.</span></div></div>
-      <div class="compare-row"><div><span class="i i-r i-20" aria-hidden="true">close</span><span><span class="sr-only">من دون صياناتي: </span>التأمين ينتهي دون أن تنتبه.</span></div><div><span class="i i-r i-20" aria-hidden="true">check</span><span><span class="sr-only">مع صياناتي: </span>تذكير قبل الانتهاء بالأيام التي تختارها.</span></div></div>
-      <div class="compare-row"><div><span class="i i-r i-20" aria-hidden="true">close</span><span><span class="sr-only">من دون صياناتي: </span>لا أحد في البيت يعرف ما تم وما بقي.</span></div><div><span class="i i-r i-20" aria-hidden="true">check</span><span><span class="sr-only">مع صياناتي: </span>سيارة مشتركة، ولكل فرد صلاحيته.</span></div></div>
-      <div class="compare-row"><div><span class="i i-r i-20" aria-hidden="true">close</span><span><span class="sr-only">من دون صياناتي: </span>عند البيع لا سجل يثبت أن السيارة صينت.</span></div><div><span class="i i-r i-20" aria-hidden="true">check</span><span><span class="sr-only">مع صياناتي: </span>تقرير PDF بالسجل الكامل ورمز QR.</span></div></div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ 07 تحميل التطبيق ============ -->
-<section class="section section-white" id="download" aria-labelledby="download-title">
-  <div class="container">
-    <div class="download reveal">
-      <img class="app-icon download-icon" src="assets/img/app-icon.svg" width="132" height="132" alt="أيقونة صياناتي">
-      <div class="download-copy">
-        <p class="eyebrow" style="color: var(--mint);"><span class="eyebrow-num" style="background: #ffffff26;">07</span>تحميل التطبيق</p>
-        <h2 class="h2" id="download-title">حمّل صياناتي</h2>
-        <p>متوفر على iPhone، وقريبًا على Android. أضف سيارتك وقطعها، والتطبيق يتولى الحساب.</p>
-      </div>
+<!-- الخاتمة -->
+<section class="sec end" id="download">
+  <div class="wrap">
+    <div class="final">
+      <h2>ابدأ من ممشى اليوم</h2>
+      <p>أضف سيارتك وممشاها لتعرف موعد أول صيانة.</p>
       <div class="stores">
-        <a class="store store-white" href="https://apps.apple.com/sa/app/%D8%B5%D9%8A%D8%A7%D9%86%D8%A7%D8%AA%D9%8A/id6759578745?l=ar" target="_blank" rel="noopener">
-          <span class="i i-r i-28" aria-hidden="true">phone_iphone</span>
-          <span class="store-label"><small>حمّله من</small><b>App Store</b></span>
-        </a>
-        <span class="store store-line store-soon">
-          <span class="i i-r i-28" aria-hidden="true">android</span>
-          <span class="store-label"><small>قريبًا على</small><b>Google Play</b></span>
-        </span>
-      </div>
-
-
-    </div>
-  </div>
-</section> 
-
-<!-- ============ 08 نبذة عني ============ -->
-<section class="section" id="developer" aria-labelledby="dev-title">
-  <div class="container">
-    <header class="sec-head reveal">
-      <p class="eyebrow"><span class="eyebrow-num">08</span>نبذة عني</p>
-      <!-- <h2 class="h2" id="dev-title">من يقف خلف صياناتي</h2> -->
-    </header>
-    <div class="card dev reveal">
-      <img class="dev-avatar" src="assets/img/developer.jpg" width="400" height="400" loading="lazy" alt="صورة أحمد خالد">
-      <div class="dev-copy">
-        <div><p class="dev-name">أحمد خالد</p><p class="dev-role">مهندس برمجيات، صانع صياناتي</p></div>
-        <p class="text">أبني تطبيقات الجوال ومواقع الويب والأنظمة التي تعمل خلفها، وأتابع كل فكرة من أولها: أخطط لها، وأبنيها، وأختبرها، حتى تصل إلى يدك. وصياناتي واحدة من هذه الأفكار. عندك ملاحظة أو اقتراح؟ راسلني، فرأيك يهمني.</p>
-        <div class="follow-links">
-          <a class="btn btn-outline" href="https://www.linkedin.com/in/devahmed0/" target="_blank" rel="noopener">
-            <svg class="glyph" viewBox="-2 -2 28 28" aria-hidden="true"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-            تواصل معي على LinkedIn
-          </a>
-          <a class="btn btn-outline" href="https://x.com/dev__ahmed" target="_blank" rel="noopener">
-            <svg class="glyph" viewBox="-2 -2 28 28" aria-hidden="true"><path fill="currentColor" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>
-            تابعني على X
-          </a>
-        </div>
+        <a class="btn paper" href="https://apps.apple.com/sa/app/id6759578745?l=ar" rel="noopener"><svg class="apple"><use href="#i-apple"/></svg><span class="get">حمّل من </span><span dir="ltr">App Store</span></a>
+        <a class="btn paper" href="https://play.google.com/store/apps/details?id=com.siyanati.siyanati&amp;hl=ar" rel="noopener"><svg class="play"><use href="#i-play"/></svg><span class="get">حمّل من </span><span dir="ltr">Google Play</span></a>
       </div>
     </div>
   </div>
 </section>
-
-<!-- ============ 09 الأسئلة الشائعة ============ -->
-<section class="section section-white" id="faq" aria-labelledby="faq-title">
-  <div class="container faq-grid">
-    <header class="sec-head reveal">
-      <p class="eyebrow"><span class="eyebrow-num">09</span>الأسئلة الشائعة</p>
-      <h2 class="h2" id="faq-title">أسئلة تصلنا كثيرًا</h2>
-      <p class="lead">لم تجد سؤالك؟ <a href="https://x.com/dev__ahmed" target="_blank" rel="noopener" style="color: var(--brand-ink);">راسلنا</a> على X.</p>
-    </header>
-    <div class="faq">
-      <details class="reveal" open>
-        <summary>هل أقدر أضيف قطعة غير موجودة أو أغيّر فترتها؟<span class="i i-r" aria-hidden="true">expand_more</span></summary>
-        <p class="answer">نعم. القطع الجاهزة اقتراحات بفتراتها المعتادة، وتقدر تعدّل الفترة أو تضيف أي قطعة باسمها وفترتها.</p>
-      </details>
-      <details class="reveal">
-        <summary>هل يدعم أكثر من سيارة؟<span class="i i-r" aria-hidden="true">expand_more</span></summary>
-        <p class="answer">نعم. أضف سياراتك كلها، وبدّل بينها من أعلى الشاشة الرئيسية.</p>
-      </details>
-      <details class="reveal">
-        <summary>كيف أشارك السيارة مع عائلتي؟<span class="i i-r" aria-hidden="true">expand_more</span></summary>
-        <p class="answer">من «حسابي» افتح «مشاركة السيارات»، وادعُ الشخص بالبريد أو برمز QR، واختر صلاحيته: محرر يعدّل البيانات، أو مشاهد يطّلع فقط. المشاركة تحتاج حسابًا مجانيًا.</p>
-      </details>
-      <details class="reveal">
-        <summary>هل تظهر وثائقي لمن أشاركهم السيارة؟<span class="i i-r" aria-hidden="true">expand_more</span></summary>
-        <p class="answer">لا. وثائق السيارة محفوظة على جهازك فقط، ولا تظهر لمن تشاركهم السيارة.</p>
-      </details>
-      <details class="reveal">
-        <summary>ماذا تفعلون ببياناتي؟<span class="i i-r" aria-hidden="true">expand_more</span></summary>
-        <p class="answer">لا نبيع بياناتك ولا نستخدم أدوات إعلانات. نجمع إحصاءات استخدام لتحسين التطبيق.</p>
-      </details>
-      <details class="reveal">
-        <summary>كيف أحذف بياناتي أو حسابي؟<span class="i i-r" aria-hidden="true">expand_more</span></summary>
-        <p class="answer">من «حسابي» اختر «إعادة ضبط كل البيانات». ولحذف حسابك بالكامل <a href="https://x.com/dev__ahmed" target="_blank" rel="noopener">راسلنا على X</a>، وتُحذف كل البيانات المرتبطة به نهائيًا.</p>
-      </details>
-      <details class="reveal">
-        <summary>على أي أجهزة يعمل التطبيق؟<span class="i i-r" aria-hidden="true">expand_more</span></summary>
-        <p class="answer">على iPhone، وقريبًا على Android، بواجهة عربية كاملة من اليمين لليسار، وبوضع فاتح وداكن.</p>
-      </details>
-    </div>
-  </div>
-</section>
-
-<!-- ============ 10 تواصل معنا ============ -->
-<section class="section" id="contact" aria-label="تواصل معنا">
-  <div class="container">
-    <div class="contact-grid">
-      <a class="card contact-card reveal" href="https://apps.apple.com/app/id6759578745?action=write-review" target="_blank" rel="noopener">
-        <span class="tile"><span class="i i-r" aria-hidden="true">star</span></span>
-        <h3 class="h3">قيّم التطبيق</h3>
-        <p>رأيك في المتجر يساعد غيرك على إيجاد صياناتي.</p>
-        <span class="more">اكتب تقييمك<span class="i i-r i-20" aria-hidden="true">north_west</span></span>
-      </a>
-      <div class="card follow reveal">
-        <div class="follow-copy">
-          <h3 class="h3">تابع صياناتي</h3>
-          <p>جديد التطبيق وتحديثاته على حسابه <span class="mono">@siyanati_app</span></p>
-        </div>
-        <div class="follow-links">
-          <a class="btn btn-outline" href="https://www.instagram.com/siyanati_app/" target="_blank" rel="noopener">
-            <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg>
-            تابعنا على Instagram
-          </a>
-          <a class="btn btn-outline" href="https://x.com/siyanati_app" target="_blank" rel="noopener">
-            <svg class="glyph" viewBox="-2 -2 28 28" aria-hidden="true"><path fill="currentColor" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>
-            تابعنا على X
-          </a>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
 </main>
 
-<!-- ============ التذييل ============ -->
 <footer class="footer">
-  <div class="container">
-    <div class="footer-top">
-      <div class="footer-brand">
-        <a class="logo" href="#home" aria-label="صياناتي، الرئيسية">
-          <img class="app-icon" src="assets/img/app-icon.svg" width="36" height="36" alt="">
-          <span class="logo-word">صياناتي</span>
-        </a>
-        <p>تطبيق عربي لمتابعة صيانة السيارة بالممشى. كل صيانة في موعدها.</p>
-        <ul class="social" aria-label="حسابات صياناتي">
-          <li><a href="https://www.instagram.com/siyanati_app/" target="_blank" rel="noopener" aria-label="صياناتي على Instagram"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg></a></li>
-          <li><a href="https://x.com/siyanati_app" target="_blank" rel="noopener" aria-label="صياناتي على X"><svg class="glyph" viewBox="-2 -2 28 28" aria-hidden="true"><path fill="currentColor" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a></li>
-        </ul>
-      </div>
-      <div>
-        <h3>الموقع</h3>
-        <ul>
-          <li><a href="#about">عن صياناتي</a></li>
-          <li><a href="#features">مميزات التطبيق</a></li>
-          <li><a href="#try">جرّبها بنفسك</a></li>
-          <li><a href="#faq">الأسئلة الشائعة</a></li>
-        </ul>
-      </div>
-      <div>
-        <h3>التطبيق</h3>
-        <ul>
-          <li><a href="https://apps.apple.com/sa/app/%D8%B5%D9%8A%D8%A7%D9%86%D8%A7%D8%AA%D9%8A/id6759578745?l=ar" target="_blank" rel="noopener">App Store</a></li>
-          <li><a href="https://x.com/dev__ahmed" target="_blank" rel="noopener">تواصل معنا على X</a></li>
-          <li><a href="privacy.html">سياسة الخصوصية</a></li>
-          <li><a href="delete-account.html">حذف الحساب</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <span>© <span class="num">2026</span> صياناتي</span>
-      <span>كل صيانة في موعدها.</span>
-    </div>
+  <div class="wrap">
+    <div class="f-brand"><a class="logo" href="#top"><img src="assets/img/app-icon.svg" width="34" height="34" alt="">صياناتي</a><p>تطبيق عربي لمتابعة صيانة السيارة بالممشى.</p></div>
+    <nav aria-label="روابط التطبيق"><a href="https://apps.apple.com/sa/app/id6759578745?l=ar" rel="noopener"><span dir="ltr">App Store</span></a><a href="https://play.google.com/store/apps/details?id=com.siyanati.siyanati&amp;hl=ar" rel="noopener"><span dir="ltr">Google Play</span></a><a href="https://apps.apple.com/app/id6759578745?action=write-review" rel="noopener">قيّم صياناتي</a></nav>
+    <nav aria-label="حسابات التواصل"><a href="https://x.com/siyanati_app" rel="noopener">حسابنا في X</a><a href="https://www.instagram.com/siyanati_app/" rel="noopener">إنستغرام</a></nav>
+    <nav aria-label="السياسات"><a href="privacy.html">سياسة الخصوصية</a><a href="delete-account.html">حذف الحساب</a></nav>
+    <p class="legal">© <span class="num">2026</span> صياناتي. أسماء شركات السيارات والمتاجر وشعاراتها علامات تجارية لأصحابها.</p>
   </div>
 </footer>
 
-<script src="assets/js/main.js" defer></script>
+<script src="assets/js/site.js"></script>
 </body>
 </html>
