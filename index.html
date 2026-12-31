@@ -4,9 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>صياناتي: كل صيانة في موعدها</title>
-<meta name="description" content="حدّث ممشى سيارتك، وصياناتي يحسب موعد الزيت والفلاتر والكفرات ويذكّرك قبله. مجاني على iPhone و Android.">
+<meta name="description" content="حدّث ممشى سيارتك، وصياناتي يحسب موعد الزيت والفلاتر والكفرات ويذكّرك قبله. على iPhone و Android.">
 <meta name="theme-color" content="#ECEBFB">
+<link rel="canonical" href="https://siyanati.me/">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://siyanati.me/">
+<meta property="og:site_name" content="صياناتي">
 <meta property="og:locale" content="ar_SA">
 <meta property="og:title" content="صياناتي: كل صيانة في موعدها">
 <meta property="og:description" content="حدّث ممشى سيارتك، وصياناتي يحسب موعد الزيت والفلاتر والكفرات ويذكّرك قبله.">
@@ -50,13 +53,13 @@ document.documentElement.classList.add('js');
   <div class="bar-end">
     <button class="icon-btn" id="theme" type="button" aria-label="الوضع الداكن" aria-pressed="false"><svg class="i sun"><use href="#i-sun"/></svg><svg class="i moon"><use href="#i-moon"/></svg></button>
     <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="menu"><svg class="i"><use href="#i-menu"/></svg></button>
-    <a class="btn small" href="#download">حمّل التطبيق</a>
+    <a class="btn small" id="get" href="#download">حمّل التطبيق</a>
   </div>
 </header>
 
 <main id="main">
 
-<!-- الواجهة: التطبيق في الوسط، والقطع على الرف حوله -->
+<!-- الواجهة -->
 <section class="hero">
   <div class="wrap hero-head">
     <h1>كل صيانة <span class="hl">في موعدها</span></h1>
@@ -66,25 +69,32 @@ document.documentElement.classList.add('js');
         <a class="store" href="https://play.google.com/store/apps/details?id=com.siyanati.siyanati&amp;hl=ar" rel="noopener"><svg class="play" aria-hidden="true"><use href="#i-play"/></svg><span>حمّله من <b dir="ltr">Google Play</b></span></a>
       </div>
   </div>
-  <div class="shelf" id="shelf">
+  <div class="shelf">
     <div class="phone"><div class="case"><div class="screen"><img class="on-light" src="assets/img/app/home-light.webp" width="720" height="1564" alt="الشاشة الرئيسية في صياناتي: ممشى تويوتا كامري 48,250 كم، وأقرب صيانة زيت المكينة بعد 4 أيام تقريبًا" fetchpriority="high" decoding="async"><img class="on-dark" src="assets/img/app/home-dark.webp" width="720" height="1564" alt="الشاشة الرئيسية في صياناتي: ممشى تويوتا كامري 48,250 كم، وأقرب صيانة زيت المكينة بعد 4 أيام تقريبًا" loading="lazy" decoding="async"><div class="status" aria-hidden="true"><b>9:41</b><svg><use href="#i-status"/></svg></div></div></div></div>
-    <ul class="goods" aria-label="قطع جاهزة في التطبيق بفتراتها المعتادة">
-      <li><div class="part" data-sprite="assets/img/parts/oil.webp"><img src="assets/img/parts/oil-still.webp" width="480" height="480" alt=""></div><b>زيت المكينة</b><span>كل <span class="num">5,000</span> كم</span></li>
-      <li><div class="part" data-sprite="assets/img/parts/filter.webp"><img src="assets/img/parts/filter-still.webp" width="480" height="480" alt=""></div><b>فلتر الهواء</b><span>كل <span class="num">15,000</span> كم</span></li>
-      <li><div class="part" data-sprite="assets/img/parts/tire.webp"><img src="assets/img/parts/tire-still.webp" width="480" height="480" alt=""></div><b>الكفرات</b><span>كل <span class="num">40,000</span> كم</span></li>
-      <li><div class="part" data-sprite="assets/img/parts/battery.webp"><img src="assets/img/parts/battery-still.webp" width="480" height="480" alt=""></div><b>البطارية</b><span>كل <span class="num">3</span> سنوات</span></li>
-    </ul>
   </div>
 </section>
 
-<!-- كيف يشتغل -->
+<!-- كيف يشتغل: جوال واحد تتبدل شاشته مع الخطوات -->
 <section class="sec" id="how">
-  <div class="wrap"><h2>كيف يشتغل</h2></div>
-  <ol class="trio">
-    <li><h3>حدّث الممشى</h3><p>اكتب الرقم أو صوّر العدّاد. مرة بالأسبوع تكفي.</p><div class="phone dim"><div class="case"><div class="screen"><img class="on-light" src="assets/img/app/update-light.webp" width="720" height="1564" alt="لوحة تحديث الممشى: حقل الرقم وزر تصوير العدّاد" loading="lazy" decoding="async"><img class="on-dark" src="assets/img/app/update-dark.webp" width="720" height="1564" alt="لوحة تحديث الممشى: حقل الرقم وزر تصوير العدّاد" loading="lazy" decoding="async"><div class="status" aria-hidden="true"><b>9:41</b><svg><use href="#i-status"/></svg></div></div></div></div></li>
-    <li><h3>شوف وش قرّب</h3><p>كل قطعة وكم باقي عليها، والأقرب أول.</p><div class="phone"><div class="case"><div class="screen"><img class="on-light" src="assets/img/app/parts-light.webp" width="720" height="1564" alt="قائمة الصيانات: زيت المكينة باقي عليه 400 كم، وفلتر الهواء 5,750 كم" loading="lazy" decoding="async"><img class="on-dark" src="assets/img/app/parts-dark.webp" width="720" height="1564" alt="قائمة الصيانات: زيت المكينة باقي عليه 400 كم، وفلتر الهواء 5,750 كم" loading="lazy" decoding="async"><div class="status" aria-hidden="true"><b>9:41</b><svg><use href="#i-status"/></svg></div></div></div></div></li>
-    <li><h3>سجّل التغيير</h3><p>أول ما تغيّر القطعة، يبدأ حسابها من جديد.</p><div class="phone dim"><div class="case"><div class="screen"><img class="on-light" src="assets/img/app/record-light.webp" width="720" height="1564" alt="تسجيل تغيير زيت المكينة: الممشى والتاريخ والتكلفة ومكان الصيانة" loading="lazy" decoding="async"><img class="on-dark" src="assets/img/app/record-dark.webp" width="720" height="1564" alt="تسجيل تغيير زيت المكينة: الممشى والتاريخ والتكلفة ومكان الصيانة" loading="lazy" decoding="async"><div class="status" aria-hidden="true"><b>9:41</b><svg><use href="#i-status"/></svg></div></div></div></div></li>
-  </ol>
+  <div class="wrap how">
+    <div class="how-say">
+      <h2>كيف يشتغل</h2>
+      <ol class="steps" id="steps">
+        <li class="on"><h3><button type="button" aria-pressed="true">حدّث الممشى</button></h3><p>اكتب الرقم أو صوّر العدّاد. مرة بالأسبوع تكفي.</p></li>
+        <li><h3><button type="button" aria-pressed="false">شوف وش قرّب</button></h3><p>كل قطعة وكم باقي عليها، والأقرب أول.</p></li>
+        <li><h3><button type="button" aria-pressed="false">سجّل التغيير</button></h3><p>أول ما تغيّر القطعة، يبدأ حسابها من جديد.</p></li>
+      </ol>
+    </div>
+    <div class="stage" id="stage" data-step="0">
+      <div class="phone"><div class="case"><div class="screen">
+        <div class="shot"><img class="on-light" src="assets/img/app/home-light.webp" width="720" height="1564" alt="" loading="lazy" decoding="async"><img class="on-dark" src="assets/img/app/home-dark.webp" width="720" height="1564" alt="" loading="lazy" decoding="async"></div>
+        <div class="shot sheet s0"><img class="on-light" src="assets/img/app/update-light.webp" width="720" height="1564" alt="لوحة تحديث الممشى: حقل الرقم وزر تصوير العدّاد" loading="lazy" decoding="async"><img class="on-dark" src="assets/img/app/update-dark.webp" width="720" height="1564" alt="لوحة تحديث الممشى: حقل الرقم وزر تصوير العدّاد" loading="lazy" decoding="async"></div>
+        <div class="shot s1"><img class="on-light" src="assets/img/app/parts-light.webp" width="720" height="1564" alt="قائمة الصيانات: زيت المكينة باقي عليه 400 كم، وفلتر الهواء 5,750 كم" loading="lazy" decoding="async"><img class="on-dark" src="assets/img/app/parts-dark.webp" width="720" height="1564" alt="قائمة الصيانات: زيت المكينة باقي عليه 400 كم، وفلتر الهواء 5,750 كم" loading="lazy" decoding="async"></div>
+        <div class="shot sheet s2"><img class="on-light" src="assets/img/app/record-light.webp" width="720" height="1564" alt="تسجيل تغيير زيت المكينة: الممشى والتاريخ والتكلفة ومكان الصيانة" loading="lazy" decoding="async"><img class="on-dark" src="assets/img/app/record-dark.webp" width="720" height="1564" alt="تسجيل تغيير زيت المكينة: الممشى والتاريخ والتكلفة ومكان الصيانة" loading="lazy" decoding="async"></div>
+        <div class="status" aria-hidden="true"><b>9:41</b><svg><use href="#i-status"/></svg></div>
+      </div></div></div>
+    </div>
+  </div>
 </section>
 
 <!-- المزايا -->
@@ -98,10 +108,13 @@ document.documentElement.classList.add('js');
       </article>
       <article class="card remind">
         <div class="say"><h3>يذكّرك قبل الموعد</h3><p>إشعار لما يقرب موعد القطعة، وإشعار ثاني لما يحين.</p></div>
-        <ul class="notes" aria-label="مثال على الإشعارات">
+        <div class="phone lock">
+          <div class="case"><div class="screen" aria-hidden="true"><div class="status"><b></b><svg><use href="#i-status"/></svg></div><p class="clock">الخميس 31 ديسمبر<b>9:41</b></p></div></div>
+          <ul class="notes" aria-label="مثال على الإشعارات">
           <li><img src="assets/img/app-icon.svg" width="40" height="40" alt=""><p><b>اقتراب موعد الصيانة</b>اقترب موعد تغيير: زيت المكينة</p></li>
           <li><img src="assets/img/app-icon.svg" width="40" height="40" alt=""><p><b>صيانة مستحقة الآن!</b>يجب تغيير: زيت المكينة</p></li>
         </ul>
+        </div>
       </article>
       <article class="card docs">
         <div class="say"><h3>الاستمارة والتأمين والرخصة</h3><p>تذكير قبل ما تنتهي، ومحفوظة على جوالك فقط.</p></div>
@@ -141,7 +154,7 @@ document.documentElement.classList.add('js');
     <div class="final">
       <div class="say">
         <h2>ابدأ من ممشى اليوم</h2>
-        <p>أضف سيارتك وممشاها، واعرف موعد أول صيانة. مجاني.</p>
+        <p>أضف سيارتك وممشاها، واعرف موعد أول صيانة.</p>
         <div class="stores">
         <a class="store paper" href="https://apps.apple.com/sa/app/id6759578745?l=ar" rel="noopener"><svg class="apple" aria-hidden="true"><use href="#i-apple"/></svg><span>حمّله من <b dir="ltr">App Store</b></span></a>
         <a class="store paper" href="https://play.google.com/store/apps/details?id=com.siyanati.siyanati&amp;hl=ar" rel="noopener"><svg class="play" aria-hidden="true"><use href="#i-play"/></svg><span>حمّله من <b dir="ltr">Google Play</b></span></a>

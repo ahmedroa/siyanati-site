@@ -25,30 +25,42 @@
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu.classList.contains('open')) { toggleMenu(false); mb.focus(); } });
   document.addEventListener('click', function (e) { if (!e.target.closest('.bar')) toggleMenu(false); });
 
-  /* ---------- القطع على الرف تلتفت مع المؤشر والتمرير ----------
-     كل صورة شريط من 17 زاوية، وتُحمّل بعد الصفحة وعلى الكمبيوتر فقط. */
-  var FRAMES = 17, shelf = $('#shelf'), parts = $$('.part', shelf);
-  if (!calm && matchMedia('(min-width: 821px) and (hover: hover)').matches) addEventListener('load', function () {
-    var px = .5, now = null, busy = false;
-    parts.forEach(function (el) {
-      var im = new Image(); im.src = el.dataset.sprite;
-      im.decode().then(function () { el.style.backgroundImage = 'url("' + im.src + '")'; turn(); el.classList.add('live'); }).catch(function () {});
-    });
-    function goal() { return Math.min(1, Math.max(0, px * .75 + scrollY / innerHeight * .5)); }
-    function turn() {
-      if (now === null) now = goal();
-      parts.forEach(function (el) { el.style.backgroundPositionX = Math.round((1 - now) * (FRAMES - 1)) / (FRAMES - 1) * 100 + '%'; });
-    }
-    function step() { var d = goal() - now; now += d * .14; turn(); if (Math.abs(d) > .004) requestAnimationFrame(step); else busy = false; }
-    function wake() { if (!busy) { busy = true; if (now === null) now = goal(); requestAnimationFrame(step); } }
-    addEventListener('pointermove', function (e) { px = e.clientX / innerWidth; if (scrollY < innerHeight * 1.2) wake(); }, { passive: true });
-    addEventListener('scroll', function () { if (scrollY < innerHeight * 1.2) wake(); }, { passive: true });
-  });
+  /* ---------- زر الشريط على الجوال يفتح متجر الجهاز مباشرة ---------- */
+  var ua = navigator.userAgent, get = $('#get');
+  var store = /iPhone|iPad|iPod/.test(ua) ? 'apps.apple.com' : /Android/.test(ua) ? 'play.google.com' : '';
+  if (get && store) get.href = $('#download a[href*="' + store + '"]').href;
+
+  /* ---------- كيف يشتغل ----------
+     تُعرض الخطوات مرة واحدة عند الوصول، وتتوقف إذا اختار الزائر خطوة. */
+  var steps = $('#steps'), stage = $('#stage');
+  if (steps) {
+    var lis = $$('li', steps), timer;
+    var show = function (n, play) {
+      clearTimeout(timer);
+      stage.dataset.step = n;
+      steps.classList.toggle('play', play);
+      lis.forEach(function (li, i) {
+        li.classList.toggle('done', i < n); li.classList.toggle('on', i === n);
+        $('button', li).setAttribute('aria-pressed', i === n);
+      });
+      if (play && n < lis.length - 1) timer = setTimeout(function () { show(n + 1, true); }, 4400);
+    };
+    var arrive = new IntersectionObserver(function (es) {
+      if (!es[0].isIntersecting) return;
+      arrive.disconnect(); timer = setTimeout(function () { show(0, true); }, 500);
+    }, { threshold: .4 });
+    if (!calm) { show(-1, false); arrive.observe(stage); }
+    lis.forEach(function (li, i) { $('button', li).addEventListener('click', function () {
+      arrive.disconnect(); show(i, false);
+      // على الجوال الشاشة فوق الخطوات، فتظهر إذا كانت خارج العرض
+      if (stage.getBoundingClientRect().top < 0) stage.scrollIntoView({ block: 'start' });
+    }); });
+  }
 
   /* ---------- الظهور عند الوصول ---------- */
   if (!calm) {
     var seen = new IntersectionObserver(function (es) { es.forEach(function (e) { if (!e.isIntersecting) return; seen.unobserve(e.target);
       e.target.classList.remove('wait'); e.target.classList.add('go'); }); }, { rootMargin: '0px 0px -8% 0px' });
-    $$('.hl').forEach(function (h) { h.classList.add('wait'); seen.observe(h); });
+    $$('.hl, .notes').forEach(function (h) { h.classList.add('wait'); seen.observe(h); });
   }
 })();
